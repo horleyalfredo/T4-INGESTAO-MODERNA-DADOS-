@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "database": "sample_mflix",
+  "source_path": "mongodb_curso",
+  "secret": {
+    "catalog": "t4_ingestao",
+    "schema": "segredos_ingestao",
+    "key": "mongo_uri"
+  },
+  "landing_path": "/Volumes/t4_ingestao/landing/landing_mflix",
+  "control": {
+    "log_table": "t4_ingestao.bronze.control_ingestion_log",
+    "state_table": "t4_ingestao.bronze.control_ingestion_state"
+  },
+  "defaults": {
+    "batch_size": 500,
+    "max_attempts": 3,
+    "backoff_seconds": 2,
+    "max_file_size_mb": 32,
+    "format": "delta",
+    "partition_by": ["_ingestion_date"]
+  },
+  "quality": {
+    "max_null_source_id_pct": 0.0,
+    "max_duplicate_source_id_pct": 0.0,
+    "max_count_divergence_pct": 0.0
+  },
+  "collections": [
+    {
+      "collection": "users",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "t4_ingestao.bronze.sample_mflix_users"
+    },
+    {
+      "collection": "theaters",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "t4_ingestao.bronze.sample_mflix_theaters"
+    },
+    {
+      "collection": "sessions",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "t4_ingestao.bronze.sample_mflix_sessions"
+    },
+    {
+      "collection": "movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "t4_ingestao.bronze.sample_mflix_movies"
+    },
+    {
+      "collection": "embedded_movies",
+      "modo_carga": "full",
+      "campo_watermark": null,
+      "destino": "t4_ingestao.bronze.sample_mflix_embedded_movies",
+      "batch_size": 100
+    },
+    {
+      "collection": "comments",
+      "modo_carga": "incremental",
+      "campo_watermark": "date",
+      "lookback_seconds": 300,
+      "destino": "t4_ingestao.bronze.sample_mflix_comments"
+    }
+  ]
+}
